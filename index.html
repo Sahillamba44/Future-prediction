@@ -1,0 +1,49 @@
+<!--
+To run this project locally:
+1. Create a folder structure like: future_predictor/assets, future_predictor/index.html, future_predictor/styles.css, future_predictor/script.js
+2. Place your 'video.mp4' file inside the 'assets' folder.
+3. Open 'index.html' in your web browser.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Life Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Predict Your Future Life</h1>
+
+        <form id="predictionForm">
+            <label for="birthDate">Enter your birth date:</label>
+            <input type="date" id="birthDate" aria-describedby="validationMessage" required>
+            <div id="validationMessage" class="validation-message" aria-live="assertive"></div>
+            <button type="submit" id="predictButton" disabled>Predict Future Life</button>
+        </form>
+    </div>
+
+    <div id="videoModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div id="modalContent" class="modal-content" role="document">
+            <p id="predictionMessage"></p>
+            <div class="video-container">
+                <video id="futureVideo" controls="false" loop preload="auto" alt="Future Life Prediction Video">
+                    <source src="F:\Developer\future_predictor\assets\26 me to duniya khatm hai .mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-controls">
+                    <button id="playPauseButton" aria-label="Play/Pause"></button>
+                    <input type="range" id="progressBar" value="0" min="0" max="100" aria-label="Video Progress">
+                    <input type="range" id="volumeControl" value="100" min="0" max="100" aria-label="Volume Control">
+                </div>
+            </div>
+            <div id="loadingSpinner" class="spinner"></div>
+            <button class="close-button" aria-label="Close">&times;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
